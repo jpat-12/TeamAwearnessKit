@@ -1,0 +1,11 @@
+[Unit]
+Description=user-enrollment
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/user-registration
+ExecStart=/usr/bin/python3 /opt/user-registration/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
