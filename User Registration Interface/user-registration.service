@@ -3,9 +3,21 @@ Description=user-enrollment
 After=network.target
 
 [Service]
+# Run as the TAK Server account, never root. It needs write access to
+# /opt/tak/UserAuthenticationFile.xml (via UserManager.jar) and read access
+# to the TLS key below.
+User=tak
+Group=tak
 WorkingDirectory=/opt/user-registration
+# Put REGISTRATION_TLS_CERT, REGISTRATION_TLS_KEY and (optionally)
+# REGISTRATION_GROUP in this file. Keep it out of git.
+EnvironmentFile=/etc/user-registration.env
 ExecStart=/usr/bin/python3 /opt/user-registration/app.py
 Restart=always
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
 
 [Install]
 WantedBy=multi-user.target
